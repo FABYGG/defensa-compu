@@ -1,0 +1,25 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f1f5f9;
+    color: #1e293b;
+}
+
+:root {
+    --azul-oscuro: #102a43;
+    --azul-principal: #176baf;
+    --azul-claro: #eaf4ff;
+    --gris-fondo: #f1f5f9;
+    --verde: #15803d;
+    --rojo: #dc2626;
+}
+
+button {
+    cursor: pointer;
+}
