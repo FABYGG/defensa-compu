@@ -7,7 +7,7 @@ conservan al cerrar y volver a abrir el navegador.
 
 ## Integrantes
 
-- FABIAN ALVARO PARRAGA BAEZ
+FABIAN ALVARO PARRAGA BAEZ
 
 ## Pantallas
 
