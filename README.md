@@ -7,8 +7,7 @@ conservan al cerrar y volver a abrir el navegador.
 
 ## Integrantes
 
-- Nombre del estudiante 1
-- Nombre del estudiante 2 (si trabajan en pareja)
+- FABIAN ALVARO PARRAGA BAEZ
 
 ## Pantallas
 
