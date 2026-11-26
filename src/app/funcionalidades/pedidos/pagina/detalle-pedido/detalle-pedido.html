@@ -1,0 +1,187 @@
+<div class="detalle-container">
+
+  <!-- ENCABEZADO -->
+  <div class="encabezado">
+
+    <div>
+      @if (pedido(); as p) {
+        <h1>🧾 Pedido N.º {{ p.id }}</h1>
+        <p>Detalle completo de la venta registrada en COMPU FABY.</p>
+      } @else {
+        <h1>🧾 Detalle del pedido</h1>
+      }
+    </div>
+
+    <a class="btn-volver" routerLink="/pedidos">← Volver al historial</a>
+
+  </div>
+
+
+  <!-- MENSAJES -->
+  @if (mensajeExito()) {
+    <div class="mensaje exito" role="alert">{{ mensajeExito() }}</div>
+  }
+
+  @if (cargando()) {
+
+    <div class="mensaje">Cargando información del pedido...</div>
+
+  } @else if (!pedido()) {
+
+    <!-- PEDIDO NO EXISTE / ERROR -->
+    <div class="mensaje error" role="alert">
+      <p class="mb-3">{{ error() }}</p>
+      <a class="btn btn-primary" routerLink="/pedidos">Volver al historial</a>
+    </div>
+
+  } @else {
+
+    @if (error()) {
+      <div class="mensaje error" role="alert">{{ error() }}</div>
+    }
+
+    @if (pedido(); as p) {
+
+      <!-- DATOS GENERALES -->
+      <div class="tarjeta">
+
+        <div class="tarjeta-titulo">
+          <h2>Información del pedido</h2>
+
+          <span
+            class="estado"
+            [ngClass]="{
+              pendiente: p.estado === 'Pendiente',
+              confirmado: p.estado === 'Confirmado',
+              cancelado: p.estado === 'Cancelado'
+            }"
+          >
+            {{ p.estado }}
+          </span>
+        </div>
+
+        <div class="datos-grid">
+
+          <div class="dato">
+            <span>Código del pedido</span>
+            <strong>#{{ p.id }}</strong>
+          </div>
+
+          <div class="dato">
+            <span>Cliente</span>
+            <strong>{{ p.cliente | titlecase }}</strong>
+          </div>
+
+          <div class="dato">
+            <span>Fecha</span>
+            <strong>{{ p.fecha | date:'dd/MM/yyyy HH:mm' }}</strong>
+          </div>
+
+          <div class="dato">
+            <span>Unidades en total</span>
+            <strong>{{ cantidadUnidades(p) }}</strong>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- PRODUCTOS -->
+      <div class="tarjeta">
+
+        <h2>Productos del pedido</h2>
+
+        <div class="tabla-contenedor">
+
+          <table class="table align-middle">
+
+            <thead>
+              <tr>
+                <th>Producto</th>
+                <th>Precio unitario</th>
+                <th>Cantidad</th>
+                <th>Subtotal</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              @for (item of p.productos; track item.productoId) {
+                <tr>
+                  <td>{{ item.nombreProducto }}</td>
+                  <td>{{ item.precioUnitario | currency:'BOB':'Bs ':'1.2-2' }}</td>
+                  <td>{{ item.cantidad }}</td>
+                  <td class="subtotal">
+                    {{ item.subtotal | currency:'BOB':'Bs ':'1.2-2' }}
+                  </td>
+                </tr>
+              }
+            </tbody>
+
+          </table>
+
+        </div>
+
+        <div class="total-contenedor">
+          <span>Total del pedido:</span>
+          <strong>{{ p.total | currency:'BOB':'Bs ':'1.2-2' }}</strong>
+        </div>
+
+      </div>
+
+
+      <!-- ACCIONES SEGÚN EL ESTADO -->
+      <div class="tarjeta">
+
+        <h2>Acciones</h2>
+
+        @if (p.estado === 'Pendiente') {
+
+          <p class="text-secondary">
+            Este pedido está pendiente. Puedes confirmarlo o cancelarlo.
+            Al cancelar, las unidades vuelven al inventario.
+          </p>
+
+          <div class="botones">
+
+            <button
+              type="button"
+              class="btn-confirmar"
+              (click)="confirmarPedido()"
+              [disabled]="procesando()"
+            >
+              ✓ Confirmar pedido
+            </button>
+
+            <button
+              type="button"
+              class="btn-cancelar"
+              (click)="cancelarPedido()"
+              [disabled]="procesando()"
+            >
+              ✕ Cancelar pedido
+            </button>
+
+          </div>
+
+        } @else if (p.estado === 'Confirmado') {
+
+          <p class="texto-confirmado mb-0">
+            ✓ Este pedido ya fue confirmado. No admite más cambios.
+          </p>
+
+        } @else {
+
+          <p class="texto-cancelado mb-0">
+            ✕ Este pedido fue cancelado y su stock ya regresó al inventario.
+          </p>
+
+        }
+
+      </div>
+
+    }
+
+  }
+
+</div>
