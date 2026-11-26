@@ -1,0 +1,220 @@
+<div class="registro-container">
+
+  <div class="encabezado">
+    <div>
+      <h2>🛒 Registrar nuevo pedido</h2>
+      <p>COMPU FABY | Registro de ventas</p>
+    </div>
+    <span class="badge-tienda">Sistema de ventas</span>
+  </div>
+
+  @if (mensajeError()) {
+    <div class="alert alert-danger">
+      {{ mensajeError() }}
+    </div>
+  }
+
+  @if (mensajeExito()) {
+    <div class="alert alert-success">
+      {{ mensajeExito() }}
+      @if (pedidoRegistrado(); as p) {
+        <a class="alert-link ms-2" [routerLink]="['/pedidos', p.id]">Ver detalle</a>
+      }
+    </div>
+  }
+
+  <div class="card formulario-card">
+
+    <div class="card-header">
+      <h5>📋 Información del cliente</h5>
+    </div>
+
+    <div class="card-body">
+
+      <label class="form-label">Nombre del cliente</label>
+
+      <input
+        type="text"
+        class="form-control"
+        [ngModel]="cliente()" (ngModelChange)="cliente.set($event)"
+        placeholder="Introduzca el nombre del cliente"
+        maxlength="100"
+        (blur)="clienteTocado.set(true)"
+        [class.is-invalid]="(clienteTocado() || intentoRegistrar()) && errorCliente()"
+      >
+
+      @if ((clienteTocado() || intentoRegistrar()) && errorCliente()) {
+        <div class="invalid-feedback d-block">{{ errorCliente() }}</div>
+      }
+
+      <hr>
+
+      <h5 class="mb-3">💻 Seleccionar productos</h5>
+
+      <div class="row g-3">
+
+        <div class="col-md-7">
+          <label class="form-label">Producto</label>
+
+          <select
+            class="form-select"
+            [class.is-invalid]="intentoAgregar() && errorProducto()"
+            [ngModel]="productoSeleccionadoId()" (ngModelChange)="productoSeleccionadoId.set($event)"
+          >
+            <option [ngValue]="null">Seleccione un producto</option>
+
+            @for (producto of productos(); track producto.id) {
+              <option
+                [ngValue]="producto.id"
+                [disabled]="producto.stock <= 0"
+              >
+                {{ producto.nombre }} - Bs {{ producto.precio }}
+                (Stock: {{ producto.stock }})
+              </option>
+            }
+          </select>
+
+          @if (intentoAgregar() && errorProducto()) {
+            <div class="invalid-feedback d-block">{{ errorProducto() }}</div>
+          }
+        </div>
+
+        <div class="col-md-2">
+          <label class="form-label">Cantidad</label>
+
+          <input
+            type="number"
+            class="form-control"
+            [ngModel]="cantidad()" (ngModelChange)="cantidad.set($event)"
+            min="1"
+            [class.is-invalid]="intentoAgregar() && errorCantidad()"
+          >
+
+          @if (intentoAgregar() && errorCantidad()) {
+            <div class="invalid-feedback d-block">{{ errorCantidad() }}</div>
+          }
+        </div>
+
+        <div class="col-md-3 d-flex align-items-end">
+          <button
+            type="button"
+            class="btn btn-primary w-100"
+            (click)="agregarProducto()"
+            [disabled]="cargando() || guardando()"
+          >
+            + Agregar
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <div class="card mt-4">
+
+    <div class="card-header">
+      <h5>🛍️ Productos del pedido</h5>
+    </div>
+
+    <div class="card-body">
+
+      @if (carrito().length > 0) {
+
+        <div class="table-responsive">
+
+          <table class="table table-hover align-middle">
+
+            <thead>
+              <tr>
+                <th>Producto</th>
+                <th>Precio</th>
+                <th>Cantidad</th>
+                <th>Subtotal</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+
+            <tbody>
+                @for (item of carrito(); track item.producto.id) {
+                    <tr>
+                    <td>{{ item.producto.nombre }}</td>
+
+                    <td>
+                        {{ item.producto.precio | currency:'BOB':'Bs ':'1.2-2' }}
+                    </td>
+
+                    <td>
+                        {{ item.cantidad }}
+                    </td>
+
+                    <td class="fw-bold">
+                        {{ (item.producto.precio * item.cantidad) | currency:'BOB':'Bs ':'1.2-2' }}
+                    </td>
+
+                    <td>
+                        <button
+                        class="btn btn-sm btn-outline-danger"
+                        type="button"
+                        (click)="eliminarProducto(item.producto.id)"
+                        >
+                        Eliminar
+                        </button>
+                    </td>
+                    </tr>
+                }
+            </tbody>
+
+          </table>
+
+        </div>
+
+        <div class="resumen">
+
+          <div>
+            <span>Total de productos:</span>
+            <strong>{{ cantidadTotal() }}</strong>
+          </div>
+
+          <div class="total-final">
+            <span>TOTAL A PAGAR:</span>
+            <strong>{{ total() | currency:'BOB':'Bs ':'1.2-2' }}</strong>
+          </div>
+
+        </div>
+
+      } @else {
+
+        <div class="carrito-vacio">
+          <div>🛒</div>
+          <h5>No hay productos agregados</h5>
+          <p>Seleccione productos para comenzar a registrar el pedido.</p>
+        </div>
+
+      }
+
+    </div>
+  </div>
+
+  @if (intentoRegistrar() && errorCarrito()) {
+    <div class="alert alert-warning mt-3">{{ errorCarrito() }}</div>
+  }
+
+  <div class="acciones">
+
+    <button
+      type="button"
+      class="btn btn-success btn-lg"
+      (click)="registrarPedido()"
+      [disabled]="guardando() || cargando()"
+    >
+      @if (guardando()) {
+        Registrando...
+      } @else {
+        ✓ Confirmar pedido
+      }
+    </button>
+
+  </div>
+
+</div>
