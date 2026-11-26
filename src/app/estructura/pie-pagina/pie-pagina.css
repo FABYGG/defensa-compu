@@ -1,0 +1,21 @@
+.pie-pagina {
+    margin-top: auto;
+    background: #102a43;
+    color: white;
+    padding: 25px 15px;
+}
+
+.pie-pagina h6 {
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.pie-pagina p {
+    font-size: 13px;
+    color: #cbd5e1;
+    margin-bottom: 8px;
+}
+
+.pie-pagina small {
+    color: #94a3b8;
+}

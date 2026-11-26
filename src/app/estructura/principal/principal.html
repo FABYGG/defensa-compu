@@ -1,0 +1,23 @@
+<div class="aplicacion">
+
+    <app-encabezado></app-encabezado>
+
+    <div class="container-fluid px-3 px-lg-4 py-4">
+
+        <div class="row g-4">
+
+            <aside class="col-12 col-lg-3 col-xl-2">
+                <app-menu-navegacion></app-menu-navegacion>
+            </aside>
+
+            <main class="col-12 col-lg-9 col-xl-10">
+                <router-outlet />
+            </main>
+
+        </div>
+
+    </div>
+
+    <app-pie-pagina></app-pie-pagina>
+
+</div>

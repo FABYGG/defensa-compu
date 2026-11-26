@@ -1,0 +1,68 @@
+.menu-contenedor {
+    background: white;
+    padding: 20px 12px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+    min-height: auto;
+}
+
+@media (min-width: 992px) {
+    .menu-contenedor {
+        min-height: 430px;
+    }
+}
+
+.menu-titulo {
+    font-size: 11px;
+    font-weight: bold;
+    color: #94a3b8;
+    padding: 10px 12px;
+    letter-spacing: 1px;
+}
+
+.menu-contenedor .nav-link {
+    color: #475569;
+    padding: 13px 14px;
+    margin: 4px 0;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.menu-contenedor .nav-link span {
+    font-size: 19px;
+}
+
+.menu-contenedor .nav-link:hover {
+    background: #eaf4ff;
+    color: #176baf;
+}
+
+.menu-contenedor .nav-link.activo {
+    background: #176baf;
+    color: white;
+    font-weight: bold;
+}
+
+.menu-informacion {
+    margin-top: 45px;
+    padding: 15px;
+    background: #eff6ff;
+    border-radius: 10px;
+    text-align: center;
+    color: #176baf;
+}
+
+.menu-informacion p {
+    font-size: 12px;
+    margin: 5px 0 0;
+    color: #64748b;
+}
+
+.icono-informacion {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
