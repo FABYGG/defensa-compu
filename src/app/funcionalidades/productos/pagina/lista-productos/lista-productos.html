@@ -1,0 +1,206 @@
+<div class="container-fluid catalogo-container">
+
+  <!-- ENCABEZADO -->
+
+  <div class="catalogo-header">
+
+    <div>
+      <h2>💻 Catálogo de productos</h2>
+
+      <p>
+        Descubre nuestros productos tecnológicos en COMPU FABY.
+      </p>
+    </div>
+
+    <span class="badge bg-primary">
+      {{ productosFiltrados().length }} productos
+    </span>
+
+  </div>
+
+
+  <!-- BUSCADOR Y FILTROS -->
+
+  <div class="card filtros-card">
+
+    <div class="card-body">
+
+      <div class="row g-3">
+
+        <div class="col-md-6">
+
+          <label class="form-label">
+            Buscar producto
+          </label>
+
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Buscar por nombre o marca..."
+            [ngModel]="textoBusqueda()"
+            (ngModelChange)="textoBusqueda.set($event)"
+          >
+
+        </div>
+
+
+        <div class="col-md-4">
+
+          <label class="form-label">
+            Categoría
+          </label>
+
+          <select
+            class="form-select"
+            [ngModel]="categoriaSeleccionada()"
+            (ngModelChange)="categoriaSeleccionada.set($event)"
+          >
+
+            <option value="">
+              Todas las categorías
+            </option>
+
+            @for (categoria of categorias; track categoria) {
+
+              <option [value]="categoria">
+                {{ categoria }}
+              </option>
+
+            }
+
+          </select>
+
+        </div>
+
+
+        <div class="col-md-2 d-flex align-items-end">
+
+          <button
+            class="btn btn-outline-primary w-100"
+            (click)="limpiarFiltros()"
+          >
+            Limpiar filtros
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- CARGANDO -->
+
+  @if (cargando()) {
+
+    <div class="text-center p-5">
+
+      <div class="spinner-border text-primary"></div>
+
+      <p class="mt-3">Cargando productos...</p>
+
+    </div>
+
+  }
+
+
+  <!-- ERROR -->
+
+  @else if (error()) {
+
+    <div class="alert alert-danger">
+      {{ error() }}
+    </div>
+
+  }
+
+
+  <!-- LISTADO DE PRODUCTOS -->
+
+  @else {
+
+    <div class="row g-4 mt-2">
+
+      @for (producto of productosFiltrados(); track producto.id) {
+
+        <div class="col-xl-4 col-md-6">
+
+          <app-producto-individual
+            [producto]="producto"
+            (seleccionar)="mostrarProducto($event)"
+          />
+
+        </div>
+
+      } @empty {
+
+        <div class="col-12">
+
+          <div class="alert alert-warning text-center">
+
+            No se encontraron productos.
+
+          </div>
+
+        </div>
+
+      }
+
+    </div>
+
+  }
+
+</div>
+
+
+<!-- DETALLE DEL PRODUCTO SELECCIONADO -->
+
+@if (productoSeleccionado(); as producto) {
+
+  <div class="detalle-overlay">
+
+    <div class="detalle-modal">
+
+      <button
+        class="btn-close float-end"
+        (click)="cerrarDetalle()"
+      ></button>
+
+      <h3 class="mb-3">
+        {{ producto.nombre }}
+      </h3>
+
+      <img
+        [src]="producto.imagen"
+        [alt]="producto.nombre"
+        class="detalle-imagen"
+      >
+
+      <p><strong>Marca:</strong> {{ producto.marca }}</p>
+
+      <p><strong>Categoría:</strong> {{ producto.categoria }}</p>
+
+      <p><strong>Descripción:</strong> {{ producto.descripcion }}</p>
+
+      <h4 class="text-primary">
+        {{ producto.precio | currency:'BOB':'Bs ':'1.0-0' }}
+      </h4>
+
+      <p>
+        <strong>Existencias:</strong> {{ producto.stock }}
+      </p>
+
+      <button
+        class="btn btn-secondary w-100"
+        (click)="cerrarDetalle()"
+      >
+        Cerrar
+      </button>
+
+    </div>
+
+  </div>
+
+}

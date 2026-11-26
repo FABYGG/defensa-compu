@@ -1,0 +1,29 @@
+.producto-card {
+  border: none;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.producto-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.imagen-producto {
+  height: 190px;
+  object-fit: contain;
+  padding: 15px;
+  background: #f1f6fc;
+}
+
+.precio-producto {
+  color: #176baf;
+  font-weight: bold;
+}
+
+.descripcion {
+  color: #64748b;
+  font-size: 14px;
+}
